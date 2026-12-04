@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections | YUMI</title>
+  <meta name="description" content="Handmade jewelry and accessories, hand-dyed and batik pieces, and made-to-order apparel by YUMI.">
+  <meta name="theme-color" content="#141214">
+  <meta property="og:title" content="Collections | YUMI">
+  <meta property="og:description" content="Handmade jewelry and accessories, hand-dyed and batik pieces, and made-to-order apparel by YUMI.">
+  <meta property="og:type" content="website">
+  <script>try{var t=localStorage.getItem("yumi-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="collections">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Collections</p>
+        <h1 class="h1">The Collection</h1>
+        <p>Small batches and one-of-a-kind pieces, each made by hand. Tap a piece to see its story, materials and sizing, then order directly through WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        <p class="muted visually-hidden" id="product-count" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="product-dialog" aria-label="Product details">
+    <button type="button" class="dialog__close" data-close aria-label="Close">&times;</button>
+    <div class="dialog__body" id="product-dialog-body"></div>
+  </dialog>
+  <script src="data/site.js" defer></script>
+  <script src="data/products.js" defer></script>
+  <script src="data/retail.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/collections.js" defer></script>
+</body>
+</html>

@@ -1,52 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="YUMI — fashion design portfolio">
-  <title>YUMI | Fashion Design Portfolio</title>
+  <title>YUMI | Wear Your Fantasy</title>
+  <meta name="description" content="YUMI is a handmade fashion and retail design studio in Kandy, Sri Lanka: handmade jewelry, hand-dyed textiles, made-to-order apparel and retail space concepts.">
+  <meta name="theme-color" content="#141214">
+  <meta property="og:title" content="YUMI | Wear Your Fantasy">
+  <meta property="og:description" content="YUMI is a handmade fashion and retail design studio in Kandy, Sri Lanka: handmade jewelry, hand-dyed textiles, made-to-order apparel and retail space concepts.">
+  <meta property="og:type" content="website">
+  <script>try{var t=localStorage.getItem("yumi-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="preload" as="image" href="assets/images/hero/hero.webp">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="logo">YUMI</a>
-      <nav aria-label="Main navigation">
-        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">&#9776;</button>
-        <ul class="nav-list">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="pages/collections.html">Collections</a></li>
-          <li><a href="pages/lookbook.html">Lookbook</a></li>
-          <li><a href="pages/about.html">About</a></li>
-          <li><a href="pages/contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
+<body data-page="home">
   <main>
-    <div class="container">
-      <section class="hero">
-        <h1 class="section-title">YUMI</h1>
-        <p>Fashion designer. Tagline goes here.</p>
-      </section>
+    <section class="hero">
+      <div class="hero__media">
+        <img src="assets/images/hero/hero.webp" alt="Editorial portrait wearing a YUMI handmade piece" fetchpriority="high"
+          onerror="this.onerror=null;this.src=YUMI.placeholder('Wear Your Fantasy')">
+      </div>
+      <div class="container hero__content">
+        <p class="eyebrow">Handmade in Kandy, Sri Lanka</p>
+        <h1 class="hero__title">YUMI</h1>
+        <p class="hero__tagline">Wear Your Fantasy</p>
+        <a href="collections.html" class="btn btn--light">Explore Collection</a>
+      </div>
+    </section>
 
-      <section class="featured">
-        <h2>Featured Work</h2>
-        <!-- Featured collection cards -->
-      </section>
-    </div>
+    <section class="section">
+      <div class="container intro reveal">
+        <p class="eyebrow">The Studio</p>
+        <p class="lead">Made slowly, by hand, in the hush between dusk and dream: wire bent into thorns, cloth steeped in wine-dark dye, and rooms imagined as stories you can walk through.</p>
+        <div class="ornament" aria-hidden="true">✦</div>
+        <a href="about.html" class="btn btn--ghost">Meet the Maker</a>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">Featured Pieces</p>
+            <h2 class="h2">Handmade Curiosities</h2>
+          </div>
+          <a href="collections.html" class="btn btn--ghost">View all</a>
+        </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="retail-highlight"></div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow">Behind the Craft</p>
+          <h2 class="h2">From Sketch to Keepsake</h2>
+          <p class="muted">Every YUMI piece passes through the same patient hands, from the first line on paper to the final stitch.</p>
+        </div>
+        <div class="process">
+          <div class="process__step reveal">
+            <img src="assets/images/process/sketch.webp" alt="Sketching a design" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=YUMI.placeholder('Sketch')">
+            <h3>Sketch</h3>
+            <p>Ideas begin as moodboards, pressed flowers and pages of ink.</p>
+          </div>
+          <div class="process__step reveal">
+            <img src="assets/images/process/source.webp" alt="Selecting fabrics and materials" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=YUMI.placeholder('Source')">
+            <h3>Source</h3>
+            <p>Fabrics, beads and wire are chosen for texture, weight and story.</p>
+          </div>
+          <div class="process__step reveal">
+            <img src="assets/images/process/make.webp" alt="Hand-making a piece" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=YUMI.placeholder('Make')">
+            <h3>Make</h3>
+            <p>Dyed, twisted, stitched and set by hand, one piece at a time.</p>
+          </div>
+          <div class="process__step reveal">
+            <img src="assets/images/process/finish.webp" alt="Finished piece wrapped for delivery" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=YUMI.placeholder('Finish')">
+            <h3>Finish</h3>
+            <p>Each piece is checked, wrapped and sent with a note on its story.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Made for You</p>
+        <h2 class="h2">Commission a Piece or a Space</h2>
+        <p>Custom garments made to your measurements, and retail and display concepts made for your brand.</p>
+        <div class="btns">
+          <a href="contact.html?type=custom" class="btn btn--light">Custom Orders</a>
+          <a href="contact.html?type=retail" class="btn btn--light">Retail Inquiries</a>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span data-year></span> YUMI. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
+  <script src="data/site.js" defer></script>
+  <script src="data/products.js" defer></script>
+  <script src="data/retail.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </body>
 </html>

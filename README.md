@@ -1,48 +1,88 @@
-# YUMI — Fashion Design Portfolio
+# YUMI — Wear Your Fantasy
 
-A static portfolio website for showcasing fashion collections, lookbooks and design work.
+Showcase website for **YUMI**, a handmade fashion, craft and retail design studio by Sayumi Nimhara Udagedara (Kandy, Sri Lanka).
 
-## Project structure
+Plain HTML, CSS and JavaScript: no build step and no framework. It opens straight from the folder and can be hosted free on GitHub Pages or Netlify.
+
+## Pages
+
+| Page | File |
+| --- | --- |
+| Home: hero, intro, featured pieces, retail highlight, process | `index.html` |
+| Collections: filterable grid and product detail popup | `collections.html` |
+| Product detail (shareable link: `product.html?id=<id>`) | `product.html` |
+| Retail Design / Spaces | `retail.html` |
+| About / The Maker | `about.html` |
+| Custom Orders, Retail Inquiries & Contact | `contact.html` |
+
+## Folder structure
 
 ```
 .
-├── index.html               # Home page
-├── pages/
-│   ├── collections.html     # Collections overview
-│   ├── lookbook.html        # Photo gallery
-│   ├── about.html           # Designer bio
-│   └── contact.html         # Contact details / form
+├── index.html, collections.html, product.html, retail.html, about.html, contact.html
+├── data/                     ← EDIT CONTENT HERE
+│   ├── site.js               # WhatsApp number, email, Instagram, categories, hero image
+│   ├── products.js           # All products
+│   └── retail.js             # Retail design projects
 ├── assets/
 │   ├── css/
-│   │   ├── reset.css        # CSS reset
-│   │   ├── variables.css    # Design tokens (colors, fonts, spacing)
-│   │   └── main.css         # Main stylesheet (imports the two above)
+│   │   ├── reset.css
+│   │   ├── variables.css     # Brand colours, fonts, spacing (dark + parchment themes)
+│   │   └── main.css          # All layout and component styles
 │   ├── js/
-│   │   └── main.js          # Navigation and small UI scripts
+│   │   ├── core.js           # Shared helpers: cards, detail view, WhatsApp links, placeholders
+│   │   ├── layout.js         # Header, footer, mobile menu, theme toggle, WhatsApp button
+│   │   └── home.js, collections.js, product.js, retail.js, contact.js
 │   ├── images/
-│   │   ├── hero/            # Home page hero images
-│   │   ├── collections/     # Collection images (one subfolder per collection)
-│   │   ├── lookbook/        # Lookbook photos
-│   │   └── about/           # Portrait / studio images
-│   ├── fonts/               # Self-hosted fonts (optional)
-│   └── icons/               # SVG icons, favicon
-├── docs/                    # Notes, briefs, content drafts
-├── .editorconfig
-├── .gitignore
-└── README.md
+│   │   ├── brand/            # logo
+│   │   ├── hero/             # hero.webp (home banner)
+│   │   ├── products/<id>/    # 1.webp, 2.webp, … per product
+│   │   ├── retail/<id>/      # cover.webp, mood-1.webp, … per project
+│   │   ├── process/          # sketch / source / make / finish .webp
+│   │   └── about/            # portrait.webp, studio-1…4.webp
+│   ├── fonts/
+│   └── icons/
+└── docs/
 ```
 
 ## Running locally
 
-No build step. Open `index.html` in a browser, or serve the folder:
+Double-click `index.html`, or serve the folder:
 
 ```bash
-npx serve .
-# or
-python -m http.server 8000
+python -m http.server 8000   # then open http://localhost:8000
 ```
 
-## Image guidelines
+## Editing content
 
-- Use `.webp` or `.jpg`, compressed to around 300 KB or less where possible.
-- Name files in lowercase kebab-case, e.g. `ss25-look-01.webp`.
+### Contact details
+
+Open `data/site.js` and set `whatsapp` (digits only, e.g. `94771234567`), `email` and `instagram`.
+
+### Adding a product
+
+1. Create a folder `assets/images/products/my-new-piece/` and add `1.webp`, `2.webp`, and so on.
+   - `1` is the card photo and `2` is the hover photo. Every photo appears in the detail view.
+2. In `data/products.js`, copy an existing `{ ... }` block and change the values:
+   - `id: "my-new-piece"`, the same as the folder name
+   - `category`: `"jewelry"`, `"hand-dyed"` or `"apparel"`
+   - `price: 4500`, or `price: null` to show **Made to Order**
+   - `featured: true` to show it on the Home page
+
+### Adding a retail project
+
+Same idea: add images to `assets/images/retail/<id>/` and copy a block in `data/retail.js`.
+
+### Missing images
+
+Any image that isn't there yet shows a YUMI-branded placeholder, so the site always looks complete.
+
+## Images
+
+- Use `.webp` (or `.jpg`), about 1600px on the long edge, ideally under 300 KB.
+- Name files in lowercase with dashes (`velvet-corset-front.webp`).
+- Product photos look best at a **4:5** portrait ratio.
+
+## Inquiry flow
+
+No checkout or payment. "Order via WhatsApp", "Inquire Now" and the contact form open WhatsApp or email with a pre-filled message that includes the item name.

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Orders & Contact | YUMI</title>
+  <meta name="description" content="Order a custom YUMI piece, inquire about retail and display design collaborations, or get in touch via WhatsApp, Instagram or email.">
+  <meta name="theme-color" content="#141214">
+  <meta property="og:title" content="Custom Orders & Contact | YUMI">
+  <meta property="og:description" content="Order a custom YUMI piece, inquire about retail and display design collaborations, or get in touch via WhatsApp, Instagram or email.">
+  <meta property="og:type" content="website">
+  <script>try{var t=localStorage.getItem("yumi-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="contact">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Custom Orders · Retail Inquiries · Contact</p>
+        <h1 class="h1">Let’s Make Something</h1>
+        <p>Every order starts as a conversation. Here's how it works, or skip ahead and send a message.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container guides">
+        <div class="guide reveal">
+          <p class="eyebrow">For Garments &amp; Pieces</p>
+          <h2>Custom Orders</h2>
+          <ol>
+            <li><div><strong>Share your idea.</strong> Send a piece from the collection, a reference photo or just a feeling.</div></li>
+            <li><div><strong>Design &amp; quote.</strong> We agree on design, materials, measurements, price and timeline.</div></li>
+            <li><div><strong>Confirm.</strong> A deposit secures your slot in the making schedule.</div></li>
+            <li><div><strong>Made by hand.</strong> I'll share progress along the way, with a fitting for apparel where possible.</div></li>
+            <li><div><strong>Delivery.</strong> Collected in Kandy or delivered across Sri Lanka.</div></li>
+          </ol>
+        </div>
+        <div class="guide reveal">
+          <p class="eyebrow">For Brands &amp; Shops</p>
+          <h2>Retail Design Inquiries</h2>
+          <ol>
+            <li><div><strong>Tell me about your brand,</strong> your space (size, location, photos) and what you need.</div></li>
+            <li><div><strong>Discovery.</strong> A call or visit to understand your products and customers.</div></li>
+            <li><div><strong>Concept.</strong> A moodboard, spatial layout, lighting and material palette.</div></li>
+            <li><div><strong>Refine &amp; deliver</strong> the final concept, ready for you or your build team.</div></li>
+          </ol>
+          <a href="retail.html" class="btn btn--ghost">See retail projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="inquire">
+      <div class="container contact-layout">
+        <div>
+          <div class="section__head">
+            <p class="eyebrow">Inquiry Form</p>
+            <h2 class="h2">Send a Message</h2>
+            <p class="muted">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this site.</p>
+          </div>
+          <form class="form" id="inquiry-form" novalidate>
+            <div class="form__row form__row--2">
+              <div class="form__row">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form__row">
+                <label for="f-type">Inquiry type</label>
+                <select id="f-type" name="type">
+                  <option value="custom">Custom / made-to-order piece</option>
+                  <option value="retail">Retail / display design</option>
+                  <option value="general">General question</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__row" id="item-row">
+              <label for="f-item">Piece you're interested in (optional)</label>
+              <input id="f-item" name="item" type="text">
+            </div>
+            <div class="form__row">
+              <label for="f-timeline">Timeline / budget (optional)</label>
+              <input id="f-timeline" name="timeline" type="text" placeholder="e.g. Needed by March, around LKR 15,000">
+            </div>
+            <div class="form__row">
+              <label for="f-message">Your message</label>
+              <textarea id="f-message" name="message" required placeholder="Tell me about your idea, measurements, colours, or your space…"></textarea>
+            </div>
+            <fieldset>
+              <legend>Send via</legend>
+              <div class="radio-group">
+                <label><input type="radio" name="via" value="whatsapp" checked> WhatsApp</label>
+                <label><input type="radio" name="via" value="email"> Email</label>
+              </div>
+            </fieldset>
+            <div>
+              <button type="submit" class="btn btn--primary">Send Inquiry</button>
+              <p class="form__status" id="form-status" role="status"></p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-links">
+          <a class="contact-link" data-link="whatsapp" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><strong>Chat with YUMI</strong></a>
+          <a class="contact-link" data-link="instagram" href="#" target="_blank" rel="noopener"><span>Instagram</span><strong data-show="instagram"></strong></a>
+          <a class="contact-link" data-link="email" href="#"><span>Email</span><strong data-show="email"></strong></a>
+          <p class="muted">Based in Kandy, Sri Lanka. I usually reply within 1–2 days.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="data/site.js" defer></script>
+  <script src="data/products.js" defer></script>
+  <script src="data/retail.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</body>
+</html>
