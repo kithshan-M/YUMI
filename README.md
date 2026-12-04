@@ -47,11 +47,18 @@ Plain HTML, CSS and JavaScript: no build step and no framework. It opens straigh
 
 ## Running locally
 
-Double-click `index.html`, or serve the folder:
+Needs [Node.js](https://nodejs.org) (v18 or newer).
 
 ```bash
-python -m http.server 8000   # then open http://localhost:8000
+npm install     # first time only
+npm run dev     # starts http://localhost:3000 with live reload
 ```
+
+The browser refreshes automatically whenever you save an HTML, CSS, JS or data file. Press `Ctrl+C` in the terminal to stop.
+
+The address under **External** (e.g. `http://192.168.x.x:3000`) opens the site on your phone, as long as it's on the same Wi-Fi.
+
+Without Node, you can also just double-click `index.html`.
 
 ## Editing content
 
