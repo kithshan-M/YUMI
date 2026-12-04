@@ -412,3 +412,11 @@ body::after {
 .split__media::after, .project__cover::after {
   content: ""; position: absolute; inset: 12px; border: 1px solid rgba(197, 160, 89, .3); pointer-events: none;
 }
+
+/* Logos (inline SVG, letters follow the text colour) */
+.logo { display: inline-flex; align-items: center; }
+.logo__word.is-svg { display: block; height: 34px; letter-spacing: 0; }
+.logo__word svg, .site-footer__brand svg { display: block; height: 100%; width: auto; }
+.site-footer__brand.is-svg { height: 92px; letter-spacing: 0; margin-bottom: var(--space-sm); }
+.site-footer__tagline { display: block; letter-spacing: 0; }
+@media (min-width: 768px) { .logo__word.is-svg { height: 40px; } }

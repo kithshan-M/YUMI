@@ -10,8 +10,9 @@ window.YUMI_DATA.site = {
   founder: "Sayumi Nimhara Udagedara",
   location: "Kandy, Sri Lanka",
 
-  // Path to the logo file. Leave empty ("") to show the text wordmark instead.
-  logo: "",
+  // Logo files (SVG). Leave empty ("") to show a plain text wordmark instead.
+  logo: "assets/images/brand/logo-header.svg",        // header
+  logoFull: "assets/images/brand/logo-wordmark.svg",  // footer (with tagline)
 
   contact: {
     // WhatsApp number in international format, digits only (no +, spaces or dashes).

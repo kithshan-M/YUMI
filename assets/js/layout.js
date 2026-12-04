@@ -14,9 +14,21 @@
     { id: "contact", href: "contact.html", label: "Custom & Contact" },
   ];
 
-  const logo = site.logo
-    ? `<img src="${esc(site.logo)}" alt="${esc(site.brand)}" class="logo__img">`
-    : `<span class="logo__word">${esc(site.brand)}</span>`;
+  // Text wordmark shows first; the SVG logo is swapped in inline so it can follow the theme colours.
+  const logo = `<span class="logo__word" data-svg="${esc(site.logo || "")}">${esc(site.brand)}</span>`;
+
+  function inlineSvg(el) {
+    const url = el.dataset.svg;
+    if (!url) return;
+    fetch(url)
+      .then((r) => (r.ok ? r.text() : Promise.reject()))
+      .then((svg) => {
+        if (!svg.includes("<svg")) return;
+        el.innerHTML = svg;
+        el.classList.add("is-svg");
+      })
+      .catch(() => {}); // e.g. opened from file:// — keep the text wordmark
+  }
 
   const header = document.createElement("header");
   header.className = "site-header";
@@ -46,8 +58,8 @@
   footer.innerHTML = `
     <div class="container site-footer__inner">
       <div>
-        <p class="site-footer__brand">${esc(site.brand)}</p>
-        <p class="site-footer__tagline">${esc(site.tagline)}</p>
+        <p class="site-footer__brand" data-svg="${esc(site.logoFull || "")}">${esc(site.brand)}
+          <span class="site-footer__tagline">${esc(site.tagline)}</span></p>
         <p class="muted">Handmade in ${esc(site.location)}</p>
       </div>
       <ul class="site-footer__links">
@@ -65,6 +77,7 @@
       <p>&copy; ${new Date().getFullYear()} ${esc(site.brand)} · ${esc(site.founder)}</p>
     </div>`;
   document.body.append(footer);
+  document.querySelectorAll("[data-svg]").forEach(inlineSvg);
 
   const fab = document.createElement("a");
   fab.className = "wa-fab";
