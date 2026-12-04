@@ -51,9 +51,11 @@
         <p class="muted">Handmade in ${esc(site.location)}</p>
       </div>
       <ul class="site-footer__links">
+        <li class="eyebrow">Explore</li>
         ${nav.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}
       </ul>
       <ul class="site-footer__links">
+        <li class="eyebrow">Connect</li>
         <li><a href="${whatsappLink("Hi YUMI!")}" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="${instagramLink()}" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="${emailLink("Hello YUMI")}">Email</a></li>
@@ -94,11 +96,6 @@
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  // Images in the HTML that failed before scripts loaded get the placeholder too
-  document.querySelectorAll("img").forEach((im) => {
-    if (im.complete && im.naturalWidth === 0 && !im.src.startsWith("data:")) im.src = window.YUMI.placeholder(im.alt);
-  });
 
   window.YUMI.observeReveals();
 })();

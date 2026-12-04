@@ -12,24 +12,13 @@
     String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   /* Branded placeholder shown when an image file is missing. */
-  function placeholder(label) {
-    const text = esc(label || "YUMI").slice(0, 40);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#2a1820"/><stop offset=".55" stop-color="#5C162E"/><stop offset="1" stop-color="#141214"/>
-      </linearGradient></defs>
-      <rect width="400" height="500" fill="url(#g)"/>
-      <rect x="20" y="20" width="360" height="460" fill="none" stroke="#C5A059" stroke-opacity=".35"/>
-      <text x="200" y="245" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8" fill="#C5A059">YUMI</text>
-      <text x="200" y="280" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#F4EFEA" fill-opacity=".7">${text}</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
+  const PLACEHOLDER = "assets/images/placeholder.svg";
+  const placeholder = () => PLACEHOLDER;
 
   /* <img> markup with lazy loading and a placeholder fallback. */
   function img(src, alt, attrs = "") {
     return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" ${attrs}
-      onerror="this.onerror=null;this.src=YUMI.placeholder(this.alt)">`;
+      onerror="this.onerror=null;this.src='${PLACEHOLDER}'">`;
   }
 
   const formatPrice = (p) =>
@@ -60,6 +49,8 @@
           <div class="product-card__media${second ? " has-hover" : ""}">
             ${img(first, p.name, 'class="product-card__img"')}
             ${second ? img(second, p.name + " (alternate view)", 'class="product-card__img product-card__img--alt"') : ""}
+            ${p.price === null ? `<span class="badge">Made to Order</span>` : ""}
+            <span class="product-card__cta" aria-hidden="true">View piece</span>
           </div>
           <div class="product-card__body">
             <p class="eyebrow">${esc(categoryLabel(p.category))}</p>
@@ -113,7 +104,7 @@
     if (!thumb) return;
     const detail = thumb.closest(".detail");
     const main = detail.querySelector("[data-main-image]");
-    main.onerror = () => { main.onerror = null; main.src = placeholder(main.alt); };
+    main.onerror = () => { main.onerror = null; main.src = PLACEHOLDER; };
     main.src = thumb.dataset.thumb;
     detail.querySelectorAll(".detail__thumb").forEach((t) => t.classList.toggle("is-active", t === thumb));
   });

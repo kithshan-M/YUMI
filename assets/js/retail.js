@@ -42,7 +42,7 @@
 
         ${
           r.moodboard?.length
-            ? `<div class="moodboard">${r.moodboard.map((src, j) => img(src, `${r.title} moodboard ${j + 1}`)).join("")}</div>`
+            ? `<div class="moodboard" style="--rows:${Math.max(1, r.moodboard.length - 1)}">${r.moodboard.map((src, j) => img(src, `${r.title} moodboard ${j + 1}`)).join("")}</div>`
             : ""
         }
       </article>`
